@@ -1,5 +1,5 @@
-const CACHE_NAME = 'paw-pantry-v7';
-const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'paw-pantry-v8';
+const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon-v2.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
