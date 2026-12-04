@@ -1,9 +1,17 @@
-const CACHE_NAME = 'paw-pantry-v4';
+const CACHE_NAME = 'paw-pantry-v5';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(APP_SHELL.map(async (path) => {
+      const request = new Request(new URL(path, self.registration.scope), { cache: 'reload' });
+      const response = await fetch(request);
+      if (!response.ok) throw new Error(`Failed to cache ${path}: ${response.status}`);
+      await cache.put(request, response);
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
