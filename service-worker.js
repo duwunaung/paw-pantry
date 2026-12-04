@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paw-pantry-v3';
+const CACHE_NAME = 'paw-pantry-v4';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

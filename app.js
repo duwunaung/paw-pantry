@@ -1,12 +1,12 @@
 const categories = [
-  { id: 'cat-dry', name: 'Cat dry food', emoji: '🐈', kind: 'cat' },
-  { id: 'cat-wet', name: 'Cat wet food', emoji: '🐟', kind: 'cat' },
-  { id: 'cat-treats', name: 'Cat treats', emoji: '🧶', kind: 'cat' },
-  { id: 'dog-dry', name: 'Dog dry food', emoji: '🐕', kind: 'dog' },
-  { id: 'dog-wet', name: 'Dog wet food', emoji: '🥣', kind: 'dog' },
-  { id: 'dog-treats', name: 'Dog treats', emoji: '🦴', kind: 'dog' },
-  { id: 'small-pet', name: 'Small pet & bird', emoji: '🐦', kind: 'small' },
-  { id: 'care', name: 'Care & essentials', emoji: '🐾', kind: 'care' },
+  { id: 'cat-dry', name: 'Cat Dry Food', emoji: '🐈', kind: 'cat' },
+  { id: 'cat-wet', name: 'Cat Wet Food', emoji: '🐟', kind: 'cat' },
+  { id: 'cat-treats', name: 'Cat Treats', emoji: '🧶', kind: 'cat' },
+  { id: 'dog-dry', name: 'Dog Dry Food', emoji: '🐕', kind: 'dog' },
+  { id: 'dog-wet', name: 'Dog Wet Food', emoji: '🥣', kind: 'dog' },
+  { id: 'dog-treats', name: 'Dog Treats', emoji: '🦴', kind: 'dog' },
+  { id: 'small-pet', name: 'Small Pet & Bird', emoji: '🐦', kind: 'small' },
+  { id: 'care', name: 'Care & Essentials', emoji: '🐾', kind: 'care' },
 ];
 
 const imageSets = {
@@ -109,7 +109,7 @@ function showToast(message) {
 }
 
 function renderCategories() {
-  const buttons = [{ id: 'all', name: 'All products', emoji: '✳' }, ...categories];
+  const buttons = [{ id: 'all', name: 'All Products', emoji: '✳' }, ...categories];
   document.querySelector('#category-list').innerHTML = buttons.map((category) => `
     <button class="category-chip ${state.category === category.id ? 'active' : ''}" data-category="${category.id}">
       <span class="cat-emoji">${category.emoji}</span>${category.name}
@@ -132,8 +132,8 @@ function visibleProducts() {
 function renderProducts() {
   const list = visibleProducts();
   document.querySelector('#active-category-label').textContent = state.category === 'all'
-    ? 'All products'
-    : categories.find((category) => category.id === state.category)?.name || 'All products';
+    ? 'All Products'
+    : categories.find((category) => category.id === state.category)?.name || 'All Products';
   document.querySelector('#result-count').textContent = `${list.length} little reasons to wag`;
   grid.innerHTML = list.length ? list.slice(0, state.visible).map((product) => `
     <article class="product-card">
