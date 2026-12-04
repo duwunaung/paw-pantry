@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f1eb" />
+    <meta name="description" content="Good food and happy tails, delivered to your door." />
+    <title>Paw Pantry — Good food, happy tails</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="announcement"><span>Store preview — checkout is not active yet</span><span>Orders won't reach the shop yet</span></div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Paw Pantry home">
+        <img src="./icon.svg" alt="" />
+        <span>paw<span class="brand-light">pantry</span></span>
+      </a>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="search-input" type="search" placeholder="Search food, treats, and more..." aria-label="Search products" />
+        <kbd>⌘ K</kbd>
+      </label>
+      <nav class="header-actions" aria-label="Main navigation">
+        <button class="cart-button" id="cart-open" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span>Cart</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="storefront">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="sparkle">✳</span> A little more love in every bowl</span>
+          <h1>Good food.<br /><span>Happy tails.</span></h1>
+          <p>Thoughtful picks for the furry (and feathered) ones who make your house a home.</p>
+          <button class="primary-button" id="shop-now">Shop the collection <span aria-hidden="true">↗</span></button>
+          <div class="hero-foot"><span>✦ Carefully picked</span><span>✦ Delivered with love</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-orbit"></div>
+          <img class="hero-pet" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85" alt="A happy dog and cat together" />
+          <div class="hero-note"><span class="note-icon">♡</span><span>Made for<br /><strong>your best friend</strong></span></div>
+          <span class="hero-star star-one">✳</span><span class="hero-star star-two">✦</span>
+        </div>
+      </section>
+
+      <section class="shop-section" id="shop">
+        <div class="section-top">
+          <div><span class="eyebrow">The good stuff</span><h2>Find their favorite</h2></div>
+          <p id="result-count">200 little reasons to wag</p>
+        </div>
+        <div class="category-bar" id="category-list" aria-label="Product categories"></div>
+        <div class="shop-toolbar">
+          <span id="active-category-label">All products</span>
+          <label class="sort-select">Sort by
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <button class="outline-button load-more" id="load-more">Show more treats <span aria-hidden="true">↓</span></button>
+      </section>
+      <section class="promise-strip">
+        <div><span class="promise-icon">♡</span><p><strong>Picked with care</strong><br />Goodness in every bag</p></div>
+        <div><span class="promise-icon">⌂</span><p><strong>Right to your door</strong><br />Easy, reliable delivery</p></div>
+        <div><span class="promise-icon">☻</span><p><strong>Pay when it arrives</strong><br />Cash on delivery, always</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><img src="./icon.svg" alt="" /><span>paw<span class="brand-light">pantry</span></span></a>
+      <span>A happy little shop for your best friends.</span>
+      <span class="text-button">Admin tools unlock after setup</span>
+    </footer>
+    <div id="overlay-root"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
